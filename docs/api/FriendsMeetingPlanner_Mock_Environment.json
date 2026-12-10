@@ -1,0 +1,50 @@
+{
+  "id": "e9200f7d-5e00-4b9e-9497-031940202606",
+  "name": "Friends Meeting Planner Mock",
+  "values": [
+    {
+      "key": "base_url",
+      "value": "https://your-mock-id.mock.pstmn.io",
+      "type": "default",
+      "enabled": true
+    },
+    {
+      "key": "auth_token",
+      "value": "",
+      "type": "default",
+      "enabled": true
+    },
+    {
+      "key": "user_id",
+      "value": "",
+      "type": "default",
+      "enabled": true
+    },
+    {
+      "key": "meeting_id",
+      "value": "1",
+      "type": "default",
+      "enabled": true
+    },
+    {
+      "key": "created_meeting_id",
+      "value": "3",
+      "type": "default",
+      "enabled": true
+    },
+    {
+      "key": "participant_id",
+      "value": "2",
+      "type": "default",
+      "enabled": true
+    },
+    {
+      "key": "option_id",
+      "value": "2",
+      "type": "default",
+      "enabled": true
+    }
+  ],
+  "_postman_variable_scope": "environment",
+  "_postman_exported_using": "Postman Collection v2.1 compatible"
+}
