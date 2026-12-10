@@ -228,7 +228,7 @@ https://lizcko.github.io/friends-meeting-planner-srs/
 - [PR #29](https://github.com/lizcko/friends-meeting-planner-srs/pull/29) — документация тестирования.
 - [PR #33](https://github.com/lizcko/friends-meeting-planner-srs/pull/33) — первоначальная ER-диаграмма и SQL-скрипты.
 
-Исправления лабораторной работы № 4 подготовлены в ветке `fix/lab4-compliance` для последующей проверки и объединения с `main`.
+Исправления лабораторной работы № 4 объединены с `main` в [PR #34](https://github.com/lizcko/friends-meeting-planner-srs/pull/34).
 
 ## Автоматическая проверка качества
 
@@ -295,6 +295,15 @@ https://github.com/lizcko/friends-meeting-planner-srs/wiki
 **ER-диаграмма:**
 
 [docs/database/er_diagram.png](docs/database/er_diagram.png)
+
+
+## Лабораторная работа № 5. Моделирование поведения
+
+[Use Case и четыре диаграммы последовательности](docs/behavior/README.md) · [PR #35](https://github.com/lizcko/friends-meeting-planner-srs/pull/35).
+
+## Лабораторная работа № 6. Тестирование API
+
+[Документация Postman, коллекция v2.1, окружение и mock-тесты](docs/api/README.md). API является проектируемым контрактом, а не работающим backend веб-прототипа. Облачный URL Postman указывается после настройки Mock Server.
 
 ## Автор
 
