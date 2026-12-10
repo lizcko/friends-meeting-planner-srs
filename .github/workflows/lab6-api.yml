@@ -35,3 +35,34 @@ jobs:
           path: |
             newman-report.json
             mock.log
+  cloud-mock:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Check mock URL
+        id: mock
+        shell: bash
+        run: |
+          URL="$(node -p "require('./docs/api/FriendsMeetingPlanner_Mock_Environment.json').values.find(v => v.key === 'base_url').value")"
+          if [ "$URL" = "https://your-mock-id.mock.pstmn.io" ]; then
+            echo 'ready=false' >> "$GITHUB_OUTPUT"
+            echo 'Postman cloud mock not configured; cloud test not performed.' >> "$GITHUB_STEP_SUMMARY"
+          elif [[ "$URL" =~ ^https://[a-zA-Z0-9-]+\.mock\.pstmn\.io$ ]]; then
+            echo 'ready=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'Invalid Postman mock URL' >&2
+            exit 1
+          fi
+      - if: steps.mock.outputs.ready == 'true'
+        run: npm install --global newman@6
+      - if: steps.mock.outputs.ready == 'true'
+        name: Run Postman cloud mock tests
+        run: newman run docs/api/FriendsMeetingPlanner_API_Collection.json -e docs/api/FriendsMeetingPlanner_Mock_Environment.json --reporters cli,json --reporter-json-export cloud-report.json
+      - if: always() && steps.mock.outputs.ready == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: lab6-postman-cloud-report
+          path: cloud-report.json
