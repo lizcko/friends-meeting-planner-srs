@@ -1,41 +1,56 @@
 @startuml
 left to right direction
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 15
+skinparam linetype polyline
+skinparam ArrowColor #475569
+skinparam actorBorderColor #334155
+skinparam usecase {
+  BackgroundColor #F1F5F9
+  BorderColor #334155
+  FontColor #0F172A
+}
+skinparam rectangle {
+  BorderColor #64748B
+  BackgroundColor #FFFFFF
+}
+title Планировщик встреч с друзьями — варианты использования
 actor "Организатор" as O
 actor "Участник" as P
 rectangle "Планировщик встреч с друзьями" {
-usecase "Создать встречу" as C
-usecase "Просмотреть встречи" as L
-usecase "Добавить участника" as A
-usecase "Удалить участника" as R
-usecase "Предложить дату" as D
-usecase "Проголосовать / изменить голос" as V
-usecase "Просмотреть результаты" as T
-usecase "Подтвердить итоговую дату" as F
-usecase "Проверить данные" as X
-usecase "Сохранить изменения" as S
+  usecase "Создать встречу" as C
+  usecase "Добавить участника" as A
+  usecase "Удалить участника" as R
+  usecase "Предложить дату" as D
+  usecase "Подтвердить итоговую\nдату (целевая функция)" as F
+  usecase "Просмотреть встречи" as L
+  usecase "Просмотреть результаты" as T
+  usecase "Проголосовать /\nизменить голос" as V
+  usecase "Проверить данные" as X
+  usecase "Сохранить изменения" as S
 }
-O -- C
-O -- L
-O -- A
-O -- R
-O -- D
-O -- F
-P -- L
-P -- V
-P -- T
+O -right- C
+O -right- A
+O -right- R
+O -right- D
+O -right- F
+O -right- L
+L -right- P
+T -right- P
+V -right- P
 C ..> X : <<include>>
 A ..> X : <<include>>
 D ..> X : <<include>>
 V ..> X : <<include>>
+F ..> X : <<include>>
 C ..> S : <<include>>
-A ..> S : <<include>>
 R ..> S : <<include>>
-D ..> S : <<include>>
 V ..> S : <<include>>
 F ..> S : <<include>>
-F ..> T : <<include>>
 T ..> L : <<extend>>
 note bottom of F
-Целевая функция, предусмотренная моделью ЛР4
+Подтверждение даты предусмотрено моделью ЛР4.
+Не реализовано в текущем веб-прототипе.
 end note
 @enduml
