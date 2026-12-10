@@ -3,7 +3,6 @@ left to right direction
 skinparam shadowing false
 skinparam defaultFontName DejaVu Sans
 skinparam defaultFontSize 15
-skinparam linetype polyline
 skinparam ArrowColor #475569
 skinparam actorBorderColor #334155
 skinparam usecase {
@@ -15,7 +14,6 @@ skinparam rectangle {
   BorderColor #64748B
   BackgroundColor #FFFFFF
 }
-title Планировщик встреч с друзьями — варианты использования
 actor "Организатор" as O
 actor "Участник" as P
 rectangle "Планировщик встреч с друзьями" {
@@ -36,21 +34,22 @@ O -right- R
 O -right- D
 O -right- F
 O -right- L
-L -right- P
-T -right- P
-V -right- P
-C ..> X : <<include>>
-A ..> X : <<include>>
-D ..> X : <<include>>
-V ..> X : <<include>>
-F ..> X : <<include>>
-C ..> S : <<include>>
-R ..> S : <<include>>
-V ..> S : <<include>>
-F ..> S : <<include>>
-T ..> L : <<extend>>
-note bottom of F
-Подтверждение даты предусмотрено моделью ЛР4.
-Не реализовано в текущем веб-прототипе.
-end note
+P -right- L
+P -right- T
+P -right- V
+C -[hidden]down- A
+A -[hidden]down- R
+R -[hidden]down- D
+D -[hidden]down- F
+F -[hidden]down- L
+L -[hidden]down- T
+T -[hidden]down- V
+X -[hidden]down- S
+C .right.> X : <<include>>
+C .right.> S : <<include>>
+V .right.> X : <<include>>
+V .right.> S : <<include>>
+F .right.> X : <<include>>
+F .right.> S : <<include>>
+T .up.> L : <<extend>>
 @enduml
