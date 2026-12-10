@@ -217,7 +217,7 @@
                 "value": "Bearer {{auth_token}}"
               }
             ],
-            "url": "{{base_url}}/meetings?is_final=false"
+            "url": "{{base_url}}/meetings?created_by=1"
           },
           "event": [
             {
@@ -259,7 +259,7 @@
                     "value": "Bearer {{auth_token}}"
                   }
                 ],
-                "url": "{{base_url}}/meetings?is_final=false"
+                "url": "{{base_url}}/meetings?created_by=1"
               },
               "status": "OK",
               "code": 200,
@@ -293,7 +293,7 @@
                 "value": "Bearer {{auth_token}}"
               }
             ],
-            "url": "{{base_url}}/meetings?is_final=true"
+            "url": "{{base_url}}/meetings?created_by=999"
           },
           "event": [
             {
@@ -333,7 +333,7 @@
                     "value": "Bearer {{auth_token}}"
                   }
                 ],
-                "url": "{{base_url}}/meetings?is_final=true"
+                "url": "{{base_url}}/meetings?created_by=999"
               },
               "status": "OK",
               "code": 200,
@@ -367,7 +367,7 @@
                 "value": "Bearer {{auth_token}}"
               }
             ],
-            "url": "{{base_url}}/meetings?is_final=invalid"
+            "url": "{{base_url}}/meetings?created_by=invalid"
           },
           "event": [
             {
@@ -381,7 +381,7 @@
                   "pm.test(\"Response body and field types\", function () {",
                   "  const data = pm.response.json();",
                   "  pm.expect(data).to.be.an(\"object\");",
-                  "  pm.expect(data).to.deep.equal({\"code\":\"VALIDATION_ERROR\",\"error\":\"Invalid is_final filter\"});",
+                  "  pm.expect(data).to.deep.equal({\"code\":\"VALIDATION_ERROR\",\"error\":\"Invalid created_by filter\"});",
                   "});"
                 ]
               }
@@ -406,7 +406,7 @@
                     "value": "Bearer {{auth_token}}"
                   }
                 ],
-                "url": "{{base_url}}/meetings?is_final=invalid"
+                "url": "{{base_url}}/meetings?created_by=invalid"
               },
               "status": "Bad Request",
               "code": 400,
@@ -418,7 +418,7 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n  \"code\": \"VALIDATION_ERROR\",\n  \"error\": \"Invalid is_final filter\"\n}"
+              "body": "{\n  \"code\": \"VALIDATION_ERROR\",\n  \"error\": \"Invalid created_by filter\"\n}"
             }
           ]
         },
@@ -444,7 +444,7 @@
                 "value": "Bearer {{auth_token}}"
               }
             ],
-            "url": "{{base_url}}/meetings?title=Park",
+            "url": "{{base_url}}/meetings?title=%D0%92%D1%81%D1%82%D1%80%D0%B5%D1%87%D0%B0%20%D0%B2%20%D0%BF%D0%B0%D1%80%D0%BA%D0%B5",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"title\": \"Встреча в парке\",\n  \"description\": \"Прогулка\",\n  \"location\": \"Парк\"\n}",
@@ -499,7 +499,7 @@
                     "value": "Bearer {{auth_token}}"
                   }
                 ],
-                "url": "{{base_url}}/meetings?title=Park",
+                "url": "{{base_url}}/meetings?title=%D0%92%D1%81%D1%82%D1%80%D0%B5%D1%87%D0%B0%20%D0%B2%20%D0%BF%D0%B0%D1%80%D0%BA%D0%B5",
                 "body": {
                   "mode": "raw",
                   "raw": "{\n  \"title\": \"Встреча в парке\",\n  \"description\": \"Прогулка\",\n  \"location\": \"Парк\"\n}",
