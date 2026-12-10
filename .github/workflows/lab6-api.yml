@@ -1,0 +1,37 @@
+name: Lab 6 - Postman contract tests
+on:
+  pull_request:
+    branches: [main]
+    paths: ['docs/api/**', '.github/workflows/lab6-api.yml']
+  push:
+    branches: [main, lab6-api-testing]
+    paths: ['docs/api/**', '.github/workflows/lab6-api.yml']
+permissions:
+  contents: read
+jobs:
+  newman:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install --global newman@6
+      - name: Run mock contract tests
+        run: |
+          node docs/api/mock-server.cjs > mock.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" || true' EXIT
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:8086/health; then break; fi
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:8086/health
+          newman run docs/api/FriendsMeetingPlanner_API_Collection.json -e docs/api/FriendsMeetingPlanner_Mock_Environment.json --env-var base_url=http://127.0.0.1:8086 --reporters cli,json --reporter-json-export newman-report.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lab6-newman-report
+          path: |
+            newman-report.json
+            mock.log
